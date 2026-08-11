@@ -1,0 +1,62 @@
+[
+    {
+        "SkillName": "marketing",
+        "TechnologyCategoryName": "Other"
+    },
+    {
+        "SkillName": "sales",
+        "TechnologyCategoryName": "Other"
+    },
+    {
+        "SkillName": "finance",
+        "TechnologyCategoryName": "Finance"
+    },
+    {
+        "SkillName": "excel",
+        "TechnologyCategoryName": "Business Intelligence"
+    },
+    {
+        "SkillName": "python",
+        "TechnologyCategoryName": "Programming"
+    },
+    {
+        "SkillName": "java",
+        "TechnologyCategoryName": "Programming"
+    },
+    {
+        "SkillName": "javascript",
+        "TechnologyCategoryName": "Programming"
+    },
+    {
+        "SkillName": "typescript",
+        "TechnologyCategoryName": "Programming"
+    },
+    {
+        "SkillName": "c#",
+        "TechnologyCategoryName": "Programming"
+    },
+    {
+        "SkillName": "aws",
+        "TechnologyCategoryName": "Cloud"
+    },
+    {
+        "SkillName": "azure",
+        "TechnologyCategoryName": "Cloud"
+    },
+    {
+        "SkillName": "gcp",
+        "TechnologyCategoryName": "Cloud"
+    },
+    {
+        "SkillName": "machine learning",
+        "TechnologyCategoryName": "Artificial Intelligence"
+    },
+    {
+        "SkillName": "docker",
+        "TechnologyCategoryName": "DevOps"
+    },
+    {
+        "SkillName": "kubernetes",
+        "TechnologyCategoryName": "DevOps"
+    }
+]

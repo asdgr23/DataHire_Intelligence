@@ -1,0 +1,82 @@
+# ==============================
+# Variables de entorno y secretos
+# ==============================
+
+.env
+.env.*
+!.env.example
+
+
+# ==============================
+# Python
+# ==============================
+
+__pycache__/
+*.py[cod]
+*.pyo
+
+
+# ==============================
+# Entornos virtuales
+# ==============================
+
+venv/
+.venv/
+env/
+
+
+# ==============================
+# Jupyter
+# ==============================
+
+.ipynb_checkpoints/
+
+
+# ==============================
+# Sistema operativo
+# ==============================
+
+desktop.ini
+Thumbs.db
+
+
+# ==============================
+# Archivos temporales
+# ==============================
+
+*.tmp
+*.log
+
+
+# ==============================
+# IDE
+# ==============================
+
+.vscode/
+.idea/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# IDEs
+.vscode/
+.idea/
+
+# Databricks
+.databricks/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Archivos temporales
+*.tmp
+*.temp
+
+# Power BI temporales
+*.pbi

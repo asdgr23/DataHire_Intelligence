@@ -1,0 +1,258 @@
+[
+    {
+        "JobID": "1136344",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136344",
+        "SkillName": "sales"
+    },
+    {
+        "JobID": "1136344",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136319",
+        "SkillName": "excel"
+    },
+    {
+        "JobID": "1136324",
+        "SkillName": "excel"
+    },
+    {
+        "JobID": "1136299",
+        "SkillName": "python"
+    },
+    {
+        "JobID": "1136299",
+        "SkillName": "java"
+    },
+    {
+        "JobID": "1136299",
+        "SkillName": "javascript"
+    },
+    {
+        "JobID": "1136299",
+        "SkillName": "typescript"
+    },
+    {
+        "JobID": "1136299",
+        "SkillName": "c#"
+    },
+    {
+        "JobID": "1136299",
+        "SkillName": "aws"
+    },
+    {
+        "JobID": "1136299",
+        "SkillName": "azure"
+    },
+    {
+        "JobID": "1136299",
+        "SkillName": "gcp"
+    },
+    {
+        "JobID": "1136299",
+        "SkillName": "machine learning"
+    },
+    {
+        "JobID": "1136303",
+        "SkillName": "excel"
+    },
+    {
+        "JobID": "1136303",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136289",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136288",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136279",
+        "SkillName": "aws"
+    },
+    {
+        "JobID": "1136274",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136278",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136271",
+        "SkillName": "excel"
+    },
+    {
+        "JobID": "1136269",
+        "SkillName": "excel"
+    },
+    {
+        "JobID": "1136269",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136268",
+        "SkillName": "excel"
+    },
+    {
+        "JobID": "1136268",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136202",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136203",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136200",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136230",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136230",
+        "SkillName": "sales"
+    },
+    {
+        "JobID": "1136230",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136229",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136229",
+        "SkillName": "sales"
+    },
+    {
+        "JobID": "1136229",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136188",
+        "SkillName": "java"
+    },
+    {
+        "JobID": "1136188",
+        "SkillName": "docker"
+    },
+    {
+        "JobID": "1136188",
+        "SkillName": "kubernetes"
+    },
+    {
+        "JobID": "1136201",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136206",
+        "SkillName": "typescript"
+    },
+    {
+        "JobID": "1136206",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136206",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136246",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136205",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136205",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136247",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136207",
+        "SkillName": "typescript"
+    },
+    {
+        "JobID": "1136207",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136207",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136199",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136184",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136184",
+        "SkillName": "sales"
+    },
+    {
+        "JobID": "1136184",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136185",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136185",
+        "SkillName": "sales"
+    },
+    {
+        "JobID": "1136185",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136248",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136214",
+        "SkillName": "typescript"
+    },
+    {
+        "JobID": "1136214",
+        "SkillName": "excel"
+    },
+    {
+        "JobID": "1136214",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136214",
+        "SkillName": "finance"
+    },
+    {
+        "JobID": "1136186",
+        "SkillName": "marketing"
+    },
+    {
+        "JobID": "1136186",
+        "SkillName": "sales"
+    },
+    {
+        "JobID": "1136186",
+        "SkillName": "finance"
+    }
+]

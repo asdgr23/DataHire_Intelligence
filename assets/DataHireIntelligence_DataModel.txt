@@ -1,0 +1,73 @@
+// Use DBML to define your database structure
+
+DataHire Intelligence Data Model
+
+Table FactJobs {
+  JobID INT(PK)
+  CompanyID INT(FK)
+  PositionID INT(FK)
+  DateID INT(FK)
+  LocationID INT(FK)
+  CategoryID INT(FK)
+  RemoteTypeID INT(FK) 
+  SalaryMin DEC(10,2)
+  SalaryMax DEC(10,2)
+  Description STRING
+  Source STRING
+}
+
+Table DimCompany{
+  CompanyID INT(PK)
+  CompanyName STRING
+  CompanyLogoURL STRING 
+}
+
+Table DimPosition{
+  PositionID INT(PK)
+  PositionName STRING
+}
+
+Table DimDate{
+  DateID INT(PK)
+  Date DATE
+  Year INT
+  MonthNumber INT
+  MonthName STRING
+  Week INT
+  Quarter STRING
+  }
+
+Table DimLocation{
+  LocationID INT(PK)
+  Country STRING
+  City STRING
+}
+
+Table DimCategory{
+  CategoryID INT(PK)
+  CategoryName String
+}
+
+Table DimRemoteType{
+  RemoteTypeID INT
+  RemoteType STRING
+}
+
+Table DimSkill{
+  SkillID INT(PK)
+  TechnologyID INT(FK)
+  SkillName STRING
+  }
+
+ Table DimTechnology{
+  TechnologyID INT
+  TechnologyCategory STRING
+
+ } 
+
+Table BridgeJobSkill{
+  JobID INT(FK)
+  SkillID INT(FK)
+}
+
+Ref: "DimCompany"."CompanyID" < "FactJobs"."JobID"

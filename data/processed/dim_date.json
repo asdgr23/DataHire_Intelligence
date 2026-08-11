@@ -1,0 +1,38 @@
+[
+    {
+        "DateID": 20260808,
+        "Date": "2026-08-08",
+        "Year": 2026,
+        "MonthNumber": 8,
+        "MonthName": "August",
+        "Week": 32,
+        "Quarter": "Q3"
+    },
+    {
+        "DateID": 20260807,
+        "Date": "2026-08-07",
+        "Year": 2026,
+        "MonthNumber": 8,
+        "MonthName": "August",
+        "Week": 32,
+        "Quarter": "Q3"
+    },
+    {
+        "DateID": 20260806,
+        "Date": "2026-08-06",
+        "Year": 2026,
+        "MonthNumber": 8,
+        "MonthName": "August",
+        "Week": 32,
+        "Quarter": "Q3"
+    },
+    {
+        "DateID": 20260805,
+        "Date": "2026-08-05",
+        "Year": 2026,
+        "MonthNumber": 8,
+        "MonthName": "August",
+        "Week": 32,
+        "Quarter": "Q3"
+    }
+]

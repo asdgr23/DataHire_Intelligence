@@ -1,0 +1,5 @@
+| API | Necesita API Key | ¿Dónde se incluye la Key? | Base URL / Route principal | Endpoints clave para tu proyecto | Ejemplo de llamada directa / Query |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **Adzuna** | **SÍ**<br>*(Gratis al registrarse)* | Query String (`app_id` y `app_key`) | `https://api.adzuna.com/v1/api` | • `/jobs/{country}/search/{page}`<br>• `/jobs/{country}/top_companies`<br>• `/jobs/{country}/categories` | `https://api.adzuna.com/v1/api/jobs/us/search/1?app_id=TU_ID&app_key=TU_KEY&what=python&results_per_page=50` |
+| **Remote OK** | **NO** | N/A (Endpoint público) | `https://remoteok.com/api` | • `/` *(Devuelve el Feed completo de ofertas en JSON)*<br>• `?tag={tecnologia}` | `https://remoteok.com/api`<br>*(Para filtrar: `https://remoteok.com/api?tag=python`)* |
+| **Jobicy** | **NO** | N/A (Endpoint público) | `https://jobicy.com/api/v2/remote-jobs` | • `/` *(Listado general con paginación)*<br>• Parámetros: `count`, `geo`, `industry`, `tag` | `https://jobicy.com/api/v2/remote-jobs?count=50&tag=python&geo=usa` |
