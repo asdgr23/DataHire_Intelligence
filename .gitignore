@@ -80,3 +80,6 @@ Thumbs.db
 
 # Power BI temporales
 *.pbi
+
+# Backup / temporary files
+04_ETL/transform_backup.py
