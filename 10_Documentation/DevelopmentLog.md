@@ -2,230 +2,230 @@
 
 ---
 
-# Día 1 - Diseño de la base de datos e infraestructura
+# Day 1 - Database and Infrastructure Design
 
-## Objetivos alcanzados
+## Objectives Achieved
 
-- Instalación de SQL Server Express y SQL Server Management Studio.
-- Configuración de `sqlcmd` y resolución de problemas de conexión al servidor.
-- Creación de la base de datos **DataHire**.
-- Implementación del modelo dimensional (esquema estrella).
-- Creación de las tablas:
-  - FactJobs
-  - DimCompany
-  - DimPosition
-  - DimDate
-  - DimLocation
-  - DimCategory
-  - DimRemoteType
-  - DimTechnology
-  - DimSkill
-  - BridgeJobSkill
-- Definición de llaves primarias y foráneas.
-- Generación del diagrama de la base de datos.
+* Installed SQL Server Express and SQL Server Management Studio (SSMS).
+* Configured `sqlcmd` and resolved server connection issues.
+* Created the **DataHire** database.
+* Implemented the dimensional model using a star schema.
+* Created the following tables:
 
-## Problemas encontrados
+  * FactJobs
+  * DimCompany
+  * DimPosition
+  * DimDate
+  * DimLocation
+  * DimCategory
+  * DimRemoteType
+  * DimTechnology
+  * DimSkill
+  * BridgeJobSkill
+* Defined primary and foreign keys.
+* Generated the database schema diagram.
 
-- SSMS no detectaba la instancia local.
-- `sqlcmd` no estaba instalado ni configurado.
-- El motor de SQL Server no estaba instalado.
+## Issues Encountered
 
-## Soluciones aplicadas
+* SSMS could not detect the local SQL Server instance.
+* `sqlcmd` was not installed or configured.
+* The SQL Server database engine was not installed.
 
-- Instalación de SQL Server Express.
-- Configuración del PATH para `sqlcmd`.
-- Configuración de la instancia local.
-- Validación de la conexión desde SQL Server Management Studio.
+## Solutions Applied
 
-## Lecciones aprendidas
+* Installed SQL Server Express.
+* Configured the PATH environment variable for `sqlcmd`.
+* Configured the local SQL Server instance.
+* Validated the connection through SQL Server Management Studio.
 
-- Diferencias entre SQL Server Express, SSMS y sqlcmd.
-- Importancia de diseñar primero el modelo de datos antes del ETL.
+## Lessons Learned
+
+* Differences between SQL Server Express, SSMS, and `sqlcmd`.
+* The importance of designing the data model before implementing the ETL process.
 
 ---
 
-# Día 2 - Desarrollo de la etapa Extract
+# Day 2 - Extract Stage Development
 
-## Objetivos alcanzados
+## Objectives Achieved
 
-- Desarrollo de `extract.py`.
-- Consumo de la API pública de Remote OK utilizando `requests`.
-- Implementación del archivo `config.py` para centralizar la configuración.
-- Uso de `pathlib` para construir rutas independientes del sistema operativo.
-- Eliminación automática del objeto de metadatos que devuelve la API.
-- Creación automática de la carpeta `data/raw`.
-- Almacenamiento del JSON original sin modificar.
+* Developed `extract.py`.
+* Consumed the public Remote OK API using `requests`.
+* Implemented `config.py` to centralize project configuration.
+* Used `pathlib` to build operating-system-independent file paths.
+* Automatically removed the metadata object returned by the API.
+* Implemented automatic creation of the `data/raw` directory.
+* Stored the original JSON response without modifications.
 
-## Problemas encontrados
+## Issues Encountered
 
-- Error `FileNotFoundError` al intentar guardar el JSON.
+* `FileNotFoundError` when attempting to save the JSON file.
 
-## Soluciones aplicadas
+## Solutions Applied
 
-- Reestructuración del proyecto.
-- Creación de la carpeta:
+* Restructured the project directory.
+* Created the following data directories:
 
-```
+```text
 data/
     raw/
     processed/
     curated/
 ```
 
-- Creación automática de directorios mediante:
+* Implemented automatic directory creation using:
 
 ```python
 Path(...).mkdir(parents=True, exist_ok=True)
 ```
 
-## Resultado
+## Result
 
-- Descarga exitosa de 100 ofertas laborales.
-- Almacenamiento correcto del archivo `remoteok_jobs.json`.
+* Successfully retrieved 100 job postings.
+* Successfully stored the `remoteok_jobs.json` file.
 
-## Lecciones aprendidas
+## Lessons Learned
 
-- Una etapa Extract nunca modifica los datos.
-- La importancia de conservar una copia RAW del origen.
+* The Extract stage should not modify source data.
+* The importance of preserving a RAW copy of the original data source.
 
 ---
 
-# Día 3 - Data Quality Assessment
+# Day 3 - Data Quality Assessment
 
-## Objetivos alcanzados
+## Objectives Achieved
 
-Desarrollo de `data_quality.py` para inspeccionar la calidad de los datos antes de iniciar la transformación.
+Developed `data_quality.py` to assess data quality before starting the transformation stage.
 
-## Resultados obtenidos
+## Results
 
-- Total de ofertas:
+* Total job postings:
 
-```
+```text
 100
 ```
 
-- Empresas únicas:
+* Unique companies:
 
-```
+```text
 87
 ```
 
-- Skills únicas:
+* Unique skills:
 
-```
+```text
 102
 ```
 
-- Ubicaciones vacías:
+* Empty locations:
 
-```
+```text
 9
 ```
 
-- Salarios disponibles:
+* Job postings with salary information:
 
-```
+```text
 0%
 ```
 
-## Hallazgos
+## Findings
 
-Se detectó que Remote OK prácticamente no publica salarios.
+The analysis showed that Remote OK provides very limited salary information for the collected job postings.
 
-## Decisiones tomadas
+## Decisions Made
 
-Mantener la arquitectura preparada para integrar posteriormente:
+Keep the architecture prepared for future integration with additional job APIs, such as:
 
-- Adzuna
-- Jobicy
+* Adzuna
+* Jobicy
 
-con el objetivo de complementar la información salarial.
+This would allow the project to complement the dataset with salary information from additional sources.
 
-## Lecciones aprendidas
+## Lessons Learned
 
-La calidad de los datos debe evaluarse antes de construir cualquier proceso de transformación.
+Data quality should be assessed before building transformation processes. Early validation helps identify limitations in the source data and informs subsequent architectural and analytical decisions.
+
+
+# Day 4 - Beginning of the Transform Stage
+
+## Objectives Achieved
+
+* Started the development of `transform.py`.
+* Read the JSON file stored in `data/raw`.
+* Inspected the JSON structure.
+* Identified the fields that would populate each dimension.
+
+## Identified Dimensions
+
+* Company
+* Position
+* Date
+* Location
+* Skills
+* Remote Type
+
+## Decisions Made
+
+The data would not be transformed directly into SQL Server.
+
+Instead, temporary in-memory structures would first be built and later loaded into the database through `load.py`.
+
+## Lessons Learned
+
+The transformation process should remain decoupled from the storage layer.
 
 ---
 
-# Día 4 - Inicio de la etapa Transform
+# Day 5 - Data Enrichment
 
-## Objetivos alcanzados
+## Objectives Achieved
 
-- Desarrollo inicial de `transform.py`.
-- Lectura del JSON almacenado en `data/raw`.
-- Inspección de la estructura del JSON.
-- Identificación de los campos que alimentarán cada dimensión.
+Created `skill_mapper.py`.
 
-## Dimensiones identificadas
+## Implementation
 
-- Empresa
-- Puesto
-- Fecha
-- Ubicación
-- Skills
-- Tipo de trabajo
+Built the following dictionary:
 
-## Decisiones tomadas
-
-No transformar directamente hacia SQL Server.
-
-Primero construir estructuras temporales en memoria para posteriormente cargarlas mediante `load.py`.
-
-## Lecciones aprendidas
-
-La transformación debe mantenerse desacoplada del almacenamiento.
-
----
-
-# Día 5 - Enriquecimiento de datos
-
-## Objetivos alcanzados
-
-Creación de `skill_mapper.py`.
-
-## Implementación
-
-Se construyó el diccionario:
-
-```
+```python
 TECHNOLOGY_MAP
 ```
 
-para clasificar automáticamente habilidades en categorías tecnológicas.
+to automatically classify skills into technology categories.
 
-Ejemplos:
+Examples:
 
-- Python → Programming
-- SQL → Database
-- Docker → DevOps
-- Power BI → Business Intelligence
+* Python → Programming
+* SQL → Database
+* Docker → DevOps
+* Power BI → Business Intelligence
 
-## Integración
+## Integration
 
-Se implementó la función:
+Implemented the following function:
 
 ```python
 classify_skill()
 ```
 
-para enriquecer automáticamente cada skill encontrada en el JSON.
+to automatically enrich each skill identified in the JSON dataset.
 
-## Decisiones tomadas
+## Decisions Made
 
-Mantener el diccionario en un archivo independiente para facilitar su mantenimiento.
+Kept the technology mapping dictionary in a separate file to make it easier to maintain and extend.
 
-## Lecciones aprendidas
+## Lessons Learned
 
-La etapa Transform no solo limpia datos; también agrega conocimiento de negocio mediante procesos de enriquecimiento.
+The Transform stage does not only clean data; it can also add business knowledge through data enrichment processes.
 
 ---
 
-# Día 6 - Refactorización del proceso Transform
+# Day 6 - Transform Process Refactoring
 
-## Objetivos alcanzados
+## Objectives Achieved
 
-- Inicio del procesamiento de las 100 ofertas laborales.
-- Definición de las estructuras temporales que representan las tablas del modelo dimensional.
+* Started processing the 100 job postings.
+* Defined temporary structures representing the tables in the dimensional model.
 
 ```python
 companies = {}
@@ -241,335 +241,341 @@ jobs_fact = []
 bridge_job_skill = []
 ```
 
-## Decisiones de diseño
+## Design Decisions
 
-Utilizar diccionarios para construir las dimensiones y evitar registros duplicados antes de asignar identificadores.
+Used dictionaries to build dimension records and prevent duplicate entries before assigning identifiers.
 
-Mantener listas para:
+Used lists for:
 
-- FactJobs
-- BridgeJobSkill
+* FactJobs
+* BridgeJobSkill
 
-## Próximos pasos
+## Next Steps
 
-- Implementar las funciones:
-  - process_company()
-  - process_position()
-  - process_location()
-  - process_remote_type()
-  - process_skills()
-  - process_fact_job()
-- Recorrer las 100 ofertas.
-- Poblar completamente las estructuras en memoria.
-- Implementar `load.py`.
+* Implement the following functions:
 
-# Día 7 - Finalización de la etapa Transform
+  * `process_company()`
+  * `process_position()`
+  * `process_location()`
+  * `process_remote_type()`
+  * `process_skills()`
+  * `process_fact_job()`
+* Process all 100 job postings.
+* Fully populate the in-memory structures.
+* Implement `load.py`.
 
-## Objetivos alcanzados
 
-- Finalización de `transform.py`.
-- Integración de `skill_extractor.py` para detectar habilidades a partir del título, la descripción y las etiquetas de cada oferta laboral.
-- Integración de `category_mapper.py` para clasificar automáticamente las ofertas según su área profesional.
-- Integración de `remote_mapper.py` para identificar el tipo de modalidad laboral (Remote, Hybrid u On-site).
-- Eliminación de relaciones duplicadas durante la generación de `BridgeJobSkill`.
-- Generación automática de todos los archivos JSON procesados en la carpeta `data/processed`.
+# Day 7 - Completion of the Transform Stage
 
-## Resultados obtenidos
+## Objectives Achieved
 
-Se generaron correctamente los siguientes archivos procesados:
+* Completed the development of `transform.py`.
+* Integrated `skill_extractor.py` to detect skills from the title, description, and tags of each job posting.
+* Integrated `category_mapper.py` to automatically classify job postings according to their professional area.
+* Integrated `remote_mapper.py` to identify the employment modality (Remote, Hybrid, or On-site).
+* Eliminated duplicate relationships during the generation of `BridgeJobSkill`.
+* Automatically generated all processed JSON files in the `data/processed` directory.
 
-- dim_company.json
-- dim_position.json
-- dim_location.json
-- dim_category.json
-- dim_remote_type.json
-- dim_date.json
-- dim_technology.json
-- dim_skill.json
-- fact_jobs.json
-- bridge_job_skill.json
+## Results
 
-### Estadísticas del procesamiento
+The following processed files were successfully generated:
 
-- Empresas únicas: **93**
-- Posiciones únicas: **100**
-- Ubicaciones únicas: **85**
-- Categorías: **5**
-- Tipos de modalidad: **3**
-- Tecnologías: **8**
-- Skills identificadas: **20**
-- Relaciones Job-Skill: **181**
-- Ofertas procesadas: **100**
+* `dim_company.json`
+* `dim_position.json`
+* `dim_location.json`
+* `dim_category.json`
+* `dim_remote_type.json`
+* `dim_date.json`
+* `dim_technology.json`
+* `dim_skill.json`
+* `fact_jobs.json`
+* `bridge_job_skill.json`
 
-## Problemas encontrados
+### Processing Statistics
 
-- Las categorías y modalidades laborales permanecían clasificadas como **Unknown**.
-- Se generaban registros duplicados en la tabla puente `BridgeJobSkill`.
-- La extracción basada únicamente en las etiquetas de Remote OK limitaba significativamente la detección de habilidades.
+* Unique companies: **93**
+* Unique positions: **100**
+* Unique locations: **85**
+* Categories: **5**
+* Employment modalities: **3**
+* Technologies: **8**
+* Identified skills: **20**
+* Job-Skill relationships: **181**
+* Processed job postings: **100**
 
-## Soluciones aplicadas
+## Issues Encountered
 
-- Desarrollo de clasificadores automáticos para categorías y modalidades laborales.
-- Implementación de un extractor de habilidades basado en procesamiento de texto utilizando el título, descripción y etiquetas de cada oferta.
-- Incorporación de un mecanismo para evitar la creación de relaciones duplicadas entre ofertas y habilidades durante la transformación.
+* Job categories and employment modalities were initially classified as **Unknown**.
+* Duplicate records were generated in the `BridgeJobSkill` table.
+* Extracting skills exclusively from Remote OK tags significantly limited skill detection.
 
-## Decisiones de diseño
+## Solutions Applied
 
-- Separar la lógica de clasificación en módulos independientes (`skill_extractor.py`, `category_mapper.py` y `remote_mapper.py`) para facilitar el mantenimiento y la reutilización del código.
-- Centralizar toda la lógica de enriquecimiento de datos dentro de la etapa **Transform**, manteniendo desacopladas las etapas de extracción y carga.
+* Developed automatic classifiers for job categories and employment modalities.
+* Implemented a text-based skill extractor using the title, description, and tags of each job posting.
+* Added a mechanism to prevent duplicate relationships between job postings and skills during transformation.
 
-## Lecciones aprendidas
+## Design Decisions
 
-- La etapa **Transform** no solo limpia información; también permite enriquecer los datos mediante reglas de negocio que aumentan significativamente su valor analítico.
-- Modularizar la lógica de clasificación hace que el pipeline sea más mantenible y escalable.
+* Separated classification logic into independent modules (`skill_extractor.py`, `category_mapper.py`, and `remote_mapper.py`) to improve maintainability and code reuse.
+* Centralized data enrichment logic within the **Transform** stage while keeping the Extract and Load stages decoupled.
 
-## Próximo objetivo
+## Lessons Learned
 
-- Implementar la etapa **Load** para poblar automáticamente el Data Warehouse en SQL Server.
-- Validar la integridad del modelo dimensional antes de iniciar la construcción del dashboard en Power BI.
+* The **Transform** stage does more than clean data; it can enrich datasets through business rules that significantly increase their analytical value.
+* Modularizing classification logic makes the pipeline more maintainable and scalable.
+
+## Next Objective
+
+* Implement the **Load** stage to automatically populate the SQL Server Data Warehouse.
+* Validate the dimensional model before starting dashboard development in Power BI.
 
 ---
 
-# Día 8 - Implementación de la etapa Load y auditoría del Data Warehouse
+# Day 8 - Load Stage Implementation and Data Warehouse Auditing
 
-## Objetivos alcanzados
+## Objectives Achieved
 
-- Desarrollo completo de `load.py`.
-- Carga automática de todas las dimensiones hacia SQL Server.
-- Resolución de la carga de `DimSkill` mediante la asignación automática de claves foráneas hacia `DimTechnology`.
-- Carga de la tabla de hechos `FactJobs`.
-- Carga completa de la tabla puente `BridgeJobSkill`.
-- Ejecución de consultas de auditoría para validar la consistencia del Data Warehouse.
+* Completed the development of `load.py`.
+* Automatically loaded all dimensions into SQL Server.
+* Resolved the loading of `DimSkill` by automatically assigning foreign keys to `DimTechnology`.
+* Loaded the `FactJobs` fact table.
+* Fully loaded the `BridgeJobSkill` bridge table.
+* Executed audit queries to validate Data Warehouse consistency.
 
-## Resultados obtenidos
+## Results
 
-### Registros cargados
+### Loaded Records
 
-- FactJobs: **100**
-- DimCompany: **93**
-- DimPosition: **100**
-- DimDate: **4**
-- DimLocation: **85**
-- DimCategory: **5**
-- DimRemoteType: **3**
-- DimTechnology: **8**
-- DimSkill: **20**
-- BridgeJobSkill: **181**
+* FactJobs: **100**
+* DimCompany: **93**
+* DimPosition: **100**
+* DimDate: **4**
+* DimLocation: **85**
+* DimCategory: **5**
+* DimRemoteType: **3**
+* DimTechnology: **8**
+* DimSkill: **20**
+* BridgeJobSkill: **181**
 
-### Validaciones realizadas
+### Validation Results
 
-Las consultas de auditoría confirmaron:
+Audit queries confirmed:
 
-- Ausencia de registros duplicados en las dimensiones.
-- Integridad referencial entre todas las tablas del modelo dimensional.
-- Ausencia de claves foráneas huérfanas.
-- Asociación correcta de todas las ofertas con empresas, posiciones, fechas, ubicaciones, categorías y modalidades laborales.
-- Funcionamiento correcto de la clasificación automática de tecnologías, habilidades y categorías.
+* No duplicate records in the dimensions.
+* Referential integrity across the dimensional model.
+* No orphan foreign keys.
+* Correct association of job postings with companies, positions, dates, locations, categories, and employment modalities.
+* Correct operation of the automatic technology, skill, and category classification processes.
 
-## Problemas encontrados
+## Issues Encountered
 
-- Error durante la carga de `DimSkill` debido a inconsistencias entre el nombre del atributo generado en la transformación y el esperado durante la carga.
-- Violaciones de llave primaria provocadas por relaciones duplicadas en `BridgeJobSkill`.
+* Error while loading `DimSkill` due to inconsistencies between the attribute name generated during transformation and the attribute expected during loading.
+* Primary key violations caused by duplicate relationships in `BridgeJobSkill`.
 
-## Soluciones aplicadas
+## Solutions Applied
 
-- Ajuste del proceso de carga para utilizar correctamente el atributo `TechnologyCategoryName`.
-- Verificación de los mapas de búsqueda (lookup maps) antes de cargar las dimensiones dependientes.
-- Eliminación de relaciones duplicadas durante la etapa **Transform**.
-- Recarga completa de la base de datos para validar el funcionamiento integral del pipeline ETL.
+* Adjusted the loading process to correctly use the `TechnologyCategoryName` attribute.
+* Verified lookup maps before loading dependent dimensions.
+* Removed duplicate relationships during the Transform stage.
+* Performed a complete database reload to validate the end-to-end ETL pipeline.
 
-## Decisiones de diseño
+## Design Decisions
 
-- Resolver las claves sustitutas (`IDENTITY`) durante la etapa **Load** mediante mapas de búsqueda obtenidos desde SQL Server.
-- Mantener el proceso de carga independiente de la transformación para facilitar futuras cargas incrementales.
+* Resolved surrogate keys (`IDENTITY`) during the Load stage using lookup maps retrieved from SQL Server.
+* Kept the loading process independent from transformation to facilitate future incremental loads.
 
-## Lecciones aprendidas
+## Lessons Learned
 
-- La etapa **Load** no finaliza cuando los registros son insertados; es indispensable validar la calidad, consistencia e integridad del Data Warehouse.
-- Un proceso ETL confiable requiere auditorías posteriores a la carga para garantizar que los datos puedan ser utilizados con seguridad en modelos analíticos y dashboards.
+* The Load stage does not end when records are inserted; data quality, consistency, and Data Warehouse integrity must also be validated.
+* A reliable ETL process requires post-load auditing to ensure that the resulting data can be safely consumed by analytical models and dashboards.
 
-## Próximo objetivo
+## Next Objective
 
-- Conectar SQL Server con Power BI.
-- Construir el modelo semántico.
-- Desarrollar el dashboard ejecutivo de **DataHire Intelligence** con indicadores orientados al análisis del mercado laboral.
+* Connect SQL Server to Power BI.
+* Build the semantic model.
+* Develop the **DataHire Intelligence** executive dashboard with indicators focused on labor market analysis.
 
-# Día 9 - Integración con Power BI y desarrollo del dashboard analítico
+---
 
-## Objetivos alcanzados
+# Day 9 - Power BI Integration and Analytical Dashboard Development
 
- - Conexión del Data Warehouse de DataHire Intelligence con Power BI.
- - Construcción y validación del modelo semántico utilizando el esquema dimensional almacenado en SQL Server.
- - Desarrollo de visualizaciones orientadas al análisis de la demanda laboral.
- - Creación de indicadores para analizar categorías, habilidades, tecnologías, empresas, modalidades de trabajo y ubicaciones.
-- Identificación y corrección de inconsistencias en la dimensión de ubicaciones.
-- Validación de los datos cargados en SQL Server antes de utilizarlos en el dashboard.
-- Implementación de indicadores KPI para el dashboard ejecutivo.
+## Objectives Achieved
 
-## Resultados obtenidos
+* Connected the DataHire Intelligence Data Warehouse to Power BI.
+* Built and validated the semantic model using the dimensional schema stored in SQL Server.
+* Developed visualizations focused on labor market demand analysis.
+* Created indicators to analyze categories, skills, technologies, companies, employment modalities, and locations.
+* Identified and corrected inconsistencies in the location dimension.
+* Validated data loaded into SQL Server before using it in the dashboard.
+* Implemented KPI indicators for the executive dashboard.
 
-Validación final del Data Warehouse
+## Results
 
-Después de realizar una recarga completa del pipeline ETL, se verificó la consistencia de los datos mediante consultas de auditoría.
+### Final Data Warehouse Validation
 
-### Los resultados obtenidos fueron:
+After performing a complete reload of the ETL pipeline, data consistency was verified through audit queries.
 
- - FactJobs: 100
- - Jobs únicos: 100
- - DimLocation: 87
- - DimSkill: 15
- - BridgeJobSkill: 64
+The final results were:
 
-La validación confirmó que las 100 ofertas procesadas se encuentran almacenadas correctamente y que no existen duplicados de JobID.
+* FactJobs: **100**
+* Unique jobs: **100**
+* DimLocation: **87**
+* DimSkill: **15**
+* BridgeJobSkill: **64**
 
-## Visualizaciones desarrolladas
+The validation confirmed that all 100 processed job postings were correctly stored and that there were no duplicate JobIDs.
 
-Se construyeron visualizaciones para analizar diferentes dimensiones del mercado laboral:
+## Visualizations Developed
 
-   - Demanda de vacantes por categoría.
-   - Habilidades más demandadas.
-   - Tecnologías más demandadas.
-   Ofertas por empresa.
-   - Análisis de Recruitment Insights.
-   - Distribución por tipo de trabajo remoto.
-   - Distribución geográfica de las ofertas por ciudad.
-   - Top 10 de ciudades según número de vacantes.
+Visualizations were created to analyze different dimensions of the labor market:
 
-En el análisis geográfico, Anupgarh presentó la mayor cantidad de vacantes dentro de la muestra, con 4 ofertas.
+* Job demand by category.
+* Most in-demand skills.
+* Most in-demand technologies.
+* Job postings by company.
+* Recruitment insights.
+* Distribution by employment modality.
+* Geographic distribution of job postings.
+* Top 10 locations by number of job postings.
 
-## Análisis de modalidad de trabajo
+In the geographic analysis, Anupgarh had the highest number of job postings in the sample, with **4 postings**.
 
-La distribución actual de las ofertas por modalidad fue:
+## Employment Modality Analysis
 
-   - Unknown: 96
-   - Remote: 3
-   - Hybrid: 1
+The current distribution of job postings by employment modality was:
 
-Por lo tanto, se identificaron 4 vacantes con modalidad Remote o Hybrid.
+* Unknown: **96**
+* Remote: **3**
+* Hybrid: **1**
 
-Debido a que el 96% de las ofertas no especifica la modalidad laboral, se determinó que este indicador debe interpretarse con cautela y no utilizarse como representación definitiva de la proporción de trabajo remoto del mercado.
+Therefore, only 4 job postings were explicitly identified as Remote or Hybrid.
 
-## Indicadores KPI
+Because 96% of the job postings do not specify an employment modality, this indicator should be interpreted cautiously and should not be considered a definitive representation of the remote-work market.
 
-Se definieron indicadores para presentar una visión general del dataset:
+## KPI Indicators
 
- - Total Vacancies: 100
- - Companies: 87
- - Skills Identified: 15
- - Remote / Hybrid Vacancies: 4
-
-
-## Problemas encontrados
-
- - La dimensión DimLocation presentaba inconsistencias entre la ubicación almacenada en FactJobs y la utilizada como clave en DimLocation.
- - Algunas ubicaciones provenientes de RemoteOK contenían únicamente una ciudad seguida de una coma, mientras que otras contenían cadenas con múltiples componentes geográficos.
- - Se produjo un error durante la carga de FactJobs debido a diferencias entre valores como "Thunder Bay," y "Thunder Bay".
- - Posteriormente se identificó el mismo problema con ubicaciones compuestas, como "New York, New York, New York, United States".
- - El campo de modalidad laboral presentó una alta proporción de valores Unknown, limitando la interpretación del análisis de trabajo remoto.
-
-## Soluciones aplicadas
-
- - Se modificó la función get_or_create_location() durante la etapa Transform para normalizar las ubicaciones.
- - Se estableció una clave basada en la ciudad para mantener consistencia entre DimLocation y FactJobs.
- - Se eliminaron espacios y comas innecesarias de las ubicaciones mediante operaciones de normalización.
- - Se modificó load.py para utilizar City como atributo de búsqueda de DimLocation.
- - Se ajustó el proceso de generación de location_map para utilizar valores normalizados.
- - Se incorporó rollback() al manejo de errores de load.py, evitando cargas parciales en SQL Server cuando ocurre una excepción durante el proceso.
- - Se realizó una recarga completa del Data Warehouse después de aplicar las correcciones.
- - Se verificó que el proceso load.py finalizara exitosamente y que las tablas principales contaran con los registros esperados.
-
- - En Power BI se excluyeron los valores Unknown de los análisis geográficos para evitar que los valores desconocidos dominaran las visualizaciones.
-
-## Decisiones de diseño
- - Mantener la normalización de ubicaciones en la etapa Transform, evitando realizar correcciones manuales directamente en Power BI.
- - Utilizar City como clave de búsqueda para asociar las ofertas con DimLocation.
- - Mantener los valores Unknown cuando la fuente original no proporciona suficiente información, evitando inventar o inferir datos geográficos.
- - Utilizar filtros Top N para limitar los análisis geográficos a las ciudades con mayor número de vacantes.
- - Presentar la alta cantidad de valores Unknown en la modalidad laboral como una limitación de calidad de datos, en lugar de interpretar esos registros como una modalidad específica.
- - Utilizar medidas DAX para generar los indicadores KPI de forma dinámica a partir del modelo semántico.
- - Mantener la separación entre el Data Warehouse y la capa de visualización, utilizando Power BI como capa analítica sobre los datos almacenados en SQL Server.
-
-## Lecciones aprendidas
- - La integración con una herramienta de visualización permite identificar problemas de calidad de datos que pueden no ser evidentes durante las primeras etapas del ETL.
- - La consistencia entre las claves utilizadas en las dimensiones y las tablas de hechos es fundamental para que las relaciones del modelo funcionen correctamente.
- - Los datos desconocidos no deben eliminarse automáticamente; deben conservarse cuando representan una limitación real de la fuente y documentarse adecuadamente.
- - Las visualizaciones deben construirse a partir de medidas dinámicas para evitar resultados estáticos y facilitar futuras actualizaciones del dataset.
- - Un dashboard analítico debe considerar las limitaciones de los datos antes de convertir los resultados en conclusiones de negocio.
- - La etapa de visualización también funciona como mecanismo de validación del proceso ETL, ya que permite detectar inconsistencias en las relaciones, dimensiones y valores categóricos.
-
-## Próximo objetivo
-
- - Finalizar el diseño visual del dashboard ejecutivo de DataHire Intelligence.
- - Revisar y validar todos los indicadores y visualizaciones desarrollados en Power BI.
-- Documentar las principales conclusiones obtenidas del análisis del mercado laboral.
--  Preparar el proyecto para su migración e integración con Databricks.
- - Organizar y publicar el código fuente y la documentación del proyecto en GitHub.
-
-# Día 9 - Implementación de arquitectura Medallion y capa analítica Gold en Databricks
-
-## Objetivos alcanzados
-
-* Integración de los datos procesados del proyecto DataHire Intelligence en Databricks.
-* Implementación de la arquitectura Medallion mediante las capas **Bronze, Silver y Gold**.
-* Carga de los archivos JSON procesados desde `data/processed`.
-* Validación de la estructura y tipificación de los datos en Bronze.
-* Implementación de procesos de limpieza, normalización y validación en Silver.
-* Construcción de datasets analíticos orientados a preguntas de negocio en Gold.
-* Persistencia de los datasets Gold como tablas Delta.
-* Validación de los resultados y conteos de las diferentes capas.
-
-## Capa Bronze
-
-Se cargaron los archivos JSON provenientes de la etapa de transformación del pipeline ETL.
-
-Durante la carga fue necesario utilizar la opción `multiline` para procesar correctamente los archivos JSON debido a la estructura de los documentos.
-
-La capa Bronze conserva los datos provenientes de la etapa anterior sin realizar transformaciones analíticas significativas.
-
-## Capa Silver
-
-Se realizó la preparación de los datos para consumo analítico mediante:
-
-* Conversión de tipos de datos.
-* Normalización de campos.
-* Limpieza de valores.
-* Validación de identificadores.
-* Detección de registros duplicados.
-* Validación de valores nulos.
-* Validación de relaciones entre ofertas y habilidades.
-* Verificación de categorías y tecnologías.
-
-### Resultados de calidad
-
-* Registros Silver: **100**
-* JobIDs duplicados: **0**
-* Registros nulos: **0**
-* Ofertas sin salario: **99**
-* Ofertas con salario: **1**
-* Empresas cargadas: **87**
-* Empresas duplicadas: **0**
-* Empresas con nombre vacío o nulo: **0**
-* Ubicaciones cargadas: **87**
-* Ciudades desconocidas: **2**
-* Países desconocidos: **87**
-* Categorías cargadas: **3**
-* Categorías duplicadas: **0**
-* Categorías nulas o vacías: **0**
-* Tipos de modalidad laboral: **3**
-* Skills cargadas: **15**
-* Skills duplicadas: **0**
-* Skills sin categoría tecnológica: **0**
-* Skills con categoría tecnológica inválida: **0**
-* Relaciones Job-Skill: **64**
-* Relaciones Job-Skill duplicadas: **0**
-* Relaciones con JobID inexistente: **0**
-* Relaciones con Skill inexistente: **0**
-
-## Capa Gold
-
-Se construyeron datasets orientados al consumo analítico y a la generación de indicadores de negocio.
-
-### Datasets generados
+The following indicators were defined to provide an overview of the dataset:
+
+* Total Vacancies: **100**
+* Companies: **87**
+* Skills Identified: **15**
+* Remote / Hybrid Vacancies: **4**
+
+## Issues Encountered
+
+* The `DimLocation` dimension contained inconsistencies between the location stored in `FactJobs` and the value used as the lookup key in `DimLocation`.
+* Some locations from Remote OK contained only a city followed by a comma, while others contained multiple geographic components.
+* A `FactJobs` loading error occurred due to differences between values such as `"Thunder Bay,"` and `"Thunder Bay"`.
+* The same issue was later identified with composite locations such as `"New York, New York, New York, United States"`.
+* The employment modality field contained a high proportion of `Unknown` values, limiting the interpretation of the remote-work analysis.
+
+## Solutions Applied
+
+* Modified `get_or_create_location()` during the Transform stage to normalize location values.
+* Established a city-based lookup key to maintain consistency between `DimLocation` and `FactJobs`.
+* Removed unnecessary spaces and commas from location values through normalization.
+* Modified `load.py` to use City as the lookup attribute for `DimLocation`.
+* Adjusted the generation of `location_map` to use normalized values.
+* Added `rollback()` to the error-handling logic in `load.py`, preventing partial loads in SQL Server when an exception occurs.
+* Performed a complete Data Warehouse reload after applying the corrections.
+* Verified that `load.py` completed successfully and that the main tables contained the expected number of records.
+* In Power BI, excluded `Unknown` values from geographic analyses to prevent unknown values from dominating the visualizations.
+
+## Design Decisions
+
+* Keep location normalization within the Transform stage rather than performing manual corrections in Power BI.
+* Use City as the lookup key for associating job postings with `DimLocation`.
+* Preserve `Unknown` values when the source does not provide sufficient information, rather than inventing or inferring geographic data.
+* Use Top N filters to focus geographic analysis on locations with the highest number of job postings.
+* Present the high number of `Unknown` employment modalities as a data-quality limitation rather than interpreting those records as a specific employment type.
+* Use DAX measures to generate KPI indicators dynamically from the semantic model.
+* Maintain separation between the Data Warehouse and visualization layer, using Power BI as the analytical layer over SQL Server data.
+
+## Lessons Learned
+
+* Integrating a visualization tool can reveal data-quality issues that may not be obvious during earlier ETL stages.
+* Consistency between dimension keys and fact-table keys is essential for relationships to work correctly.
+* Unknown values should not automatically be removed; when they represent a genuine limitation of the source, they should be preserved and properly documented.
+* Visualizations should be based on dynamic measures rather than static values to support future dataset updates.
+* An analytical dashboard must consider data limitations before turning results into business conclusions.
+* The visualization stage can also act as an ETL validation mechanism by revealing inconsistencies in relationships, dimensions, and categorical values.
+
+## Next Objectives
+
+* Finalize the visual design of the DataHire Intelligence executive dashboard.
+* Review and validate all Power BI indicators and visualizations.
+* Document the main findings from the labor market analysis.
+* Prepare the project for migration and integration with Databricks.
+* Organize and publish the project source code and documentation on GitHub.
+
+---
+
+# Day 10 - Medallion Architecture and Gold Analytical Layer in Databricks
+
+## Objectives Achieved
+
+* Integrated the processed DataHire Intelligence data into Databricks.
+* Implemented the Medallion Architecture using **Bronze, Silver, and Gold** layers.
+* Loaded processed JSON files from `data/processed`.
+* Validated data structure and data types in Bronze.
+* Implemented data cleaning, normalization, and validation processes in Silver.
+* Built analytical datasets focused on business questions in Gold.
+* Persisted Gold datasets as Delta tables.
+* Validated results and record counts across the different layers.
+
+## Bronze Layer
+
+Processed JSON files generated during the transformation stage were loaded into the Bronze layer.
+
+The `multiline` option was required when reading the JSON files due to their document structure.
+
+The Bronze layer preserves the input data from the previous stage without applying significant analytical transformations.
+
+## Silver Layer
+
+The data was prepared for analytical consumption through:
+
+* Data type conversion.
+* Field normalization.
+* Value cleaning.
+* Identifier validation.
+* Duplicate detection.
+* Null-value validation.
+* Validation of job-skill relationships.
+* Category and technology validation.
+
+### Data Quality Results
+
+* Silver records: **100**
+* Duplicate JobIDs: **0**
+* Null records: **0**
+* Job postings without salary: **99**
+* Job postings with salary: **1**
+* Companies loaded: **87**
+* Duplicate companies: **0**
+* Companies with empty or null names: **0**
+* Locations loaded: **87**
+* Unknown cities: **2**
+* Unknown countries: **87**
+* Categories loaded: **3**
+* Duplicate categories: **0**
+* Null or empty categories: **0**
+* Employment modalities: **3**
+* Skills loaded: **15**
+* Duplicate skills: **0**
+* Skills without a technology category: **0**
+* Skills with an invalid technology category: **0**
+* Job-Skill relationships: **64**
+* Duplicate Job-Skill relationships: **0**
+* Relationships with non-existent JobIDs: **0**
+* Relationships with non-existent Skills: **0**
+
+## Gold Layer
+
+Business-oriented datasets were created for analytical consumption and KPI generation.
+
+### Generated Datasets
 
 * `gold_job_overview`
 * `gold_skills_demand`
@@ -580,9 +586,9 @@ Se construyeron datasets orientados al consumo analítico y a la generación de 
 * `gold_salary_analysis`
 * `gold_kpi_summary`
 
-### Principales resultados
+### Key Results
 
-#### Skills con mayor demanda
+#### Most In-Demand Skills
 
 * `finance`: **21**
 * `marketing`: **14**
@@ -590,27 +596,27 @@ Se construyeron datasets orientados al consumo analítico y a la generación de 
 * `sales`: **6**
 * `typescript`: **4**
 
-La categoría tecnológica con mayor demanda fue:
+The technology category with the highest demand was:
 
 * `Finance`: **21**
 
-#### Demanda por categoría
+#### Demand by Category
 
 * `Other`: **81**
 * `Software Development`: **15**
 * `Marketing`: **4**
 
-Total de ofertas analizadas: **100**
+Total job postings analyzed: **100**
 
-#### Modalidad laboral
+#### Employment Modality
 
 * `Unknown`: **96**
 * `Remote`: **3**
 * `Hybrid`: **1**
 
-Total de ofertas analizadas: **100**
+Total job postings analyzed: **100**
 
-#### Ubicaciones con mayor cantidad de ofertas
+#### Locations with the Most Job Postings
 
 * `Anupgarh`: **4**
 * `Indiana`: **3**
@@ -623,39 +629,39 @@ Total de ofertas analizadas: **100**
 * `Full Sutton`: **2**
 * `New York`: **2**
 
-Debido a que la fuente presenta ubicaciones con diferentes niveles geográficos, el campo fue tratado como `Location` y no exclusivamente como ciudad.
+Because the source contains locations with different geographic levels of detail, the field was treated as `Location` rather than exclusively as a city.
 
-#### Análisis salarial
+#### Salary Analysis
 
-Solamente **1 de las 100 ofertas** contiene información salarial.
+Only **1 out of 100 job postings** contained salary information.
 
-* Salario mínimo registrado: **50,000**
-* Salario máximo registrado: **210,000**
+* Minimum salary recorded: **50,000**
+* Maximum salary recorded: **210,000**
 
-Debido a la baja disponibilidad de información salarial, estos valores no se consideran representativos del mercado laboral completo.
+Due to the limited availability of salary information, these values should not be considered representative of the overall labor market.
 
 ## Executive KPI Summary
 
-Se creó `gold_kpi_summary` para consolidar los principales indicadores del proyecto.
+A `gold_kpi_summary` dataset was created to consolidate the project's main indicators.
 
-| Indicador           | Resultado |
-| ------------------- | --------: |
-| Total de ofertas    |   **100** |
-| Empresas            |    **87** |
-| Posiciones          |   **100** |
-| Ubicaciones         |    **87** |
-| Ofertas con salario |     **1** |
-| Ofertas sin salario |    **99** |
-| Ofertas Remote      |     **3** |
-| Ofertas Hybrid      |     **1** |
+| KPI                         |  Result |
+| --------------------------- | ------: |
+| Total job postings          | **100** |
+| Companies                   |  **87** |
+| Positions                   | **100** |
+| Locations                   |  **87** |
+| Job postings with salary    |   **1** |
+| Job postings without salary |  **99** |
+| Remote job postings         |   **3** |
+| Hybrid job postings         |   **1** |
 
-## Persistencia de datos
+## Data Persistence
 
-Los datasets Gold fueron almacenados como tablas Delta en Databricks.
+The Gold datasets were stored as Delta tables in Databricks.
 
-Se verificó que las tablas fueran persistentes y no temporales.
+The tables were verified to be persistent and non-temporary.
 
-Tablas Gold creadas:
+### Gold Tables Created
 
 * `gold_job_overview`
 * `gold_skills_demand`
@@ -666,44 +672,45 @@ Tablas Gold creadas:
 * `gold_salary_analysis`
 * `gold_kpi_summary`
 
-## Problemas encontrados
+## Issues Encountered
 
-* Error inicial al leer los archivos JSON debido a su estructura multiline.
-* Error de referencia de variables durante la construcción de algunos DataFrames Gold.
-* Necesidad de importar explícitamente funciones de agregación como `min` y `max`.
-* Existencia de valores desconocidos en determinados atributos provenientes de la fuente original.
+* Initial errors when reading JSON files due to their multiline structure.
+* Variable reference errors while building some Gold DataFrames.
+* The need to explicitly import aggregation functions such as `min` and `max`.
+* Unknown values in certain attributes originating from the source data.
 
-## Soluciones aplicadas
+## Solutions Applied
 
-* Uso de `multiline=True` durante la lectura de los archivos JSON.
-* Revisión del orden de ejecución de las celdas del notebook.
-* Corrección de imports de funciones de PySpark.
-* Validación sistemática de los resultados antes de persistir las tablas Gold.
-* Conservación de los valores desconocidos cuando no existía información suficiente para inferir un valor correcto.
+* Used `multiline=True` when reading JSON files.
+* Reviewed notebook cell execution order.
+* Corrected PySpark function imports.
+* Systematically validated results before persisting Gold tables.
+* Preserved unknown values when there was insufficient information to infer a valid value.
 
-## Decisiones de diseño
+## Design Decisions
 
-* Implementar una arquitectura Medallion para separar datos originales, datos preparados y datos orientados al análisis.
-* Mantener Bronze como representación de los datos de entrada.
-* Utilizar Silver para calidad, limpieza y normalización.
-* Utilizar Gold exclusivamente para datasets orientados a preguntas de negocio.
-* Persistir Gold como tablas Delta para facilitar su reutilización por herramientas analíticas.
-* No imputar artificialmente información salarial o geográfica que no estaba disponible en la fuente.
+* Implemented a Medallion Architecture to clearly separate raw, prepared, and business-oriented data.
+* Kept Bronze as the representation of the input data.
+* Used Silver for data quality, cleaning, and normalization.
+* Used Gold exclusively for datasets designed to answer business questions.
+* Persisted Gold datasets as Delta tables to facilitate reuse by analytical tools.
+* Avoided artificially imputing salary or geographic information that was not available in the source.
 
-## Lecciones aprendidas
+## Lessons Learned
 
-* La arquitectura Medallion permite separar claramente las responsabilidades de cada etapa del procesamiento.
-* La calidad de los datos debe evaluarse antes de generar indicadores de negocio.
-* Los valores faltantes no deben ser reemplazados arbitrariamente cuando pueden alterar la interpretación de los resultados.
-* Una capa Gold debe responder preguntas concretas del negocio y no limitarse a replicar las tablas de Silver.
-* La persistencia en Delta permite convertir resultados temporales de notebooks en activos de datos reutilizables.
-* Las limitaciones de la fuente deben formar parte de la interpretación de los indicadores.
+* Medallion Architecture provides a clear separation of responsibilities across data-processing stages.
+* Data quality must be evaluated before generating business indicators.
+* Missing values should not be arbitrarily replaced when doing so could alter the interpretation of results.
+* A Gold layer should answer specific business questions rather than simply replicate Silver tables.
+* Delta persistence turns notebook results into reusable data assets.
+* Source-data limitations should be considered when interpreting analytical indicators.
 
-## Próximos objetivos
+## Next Objectives
 
-* Subir el proyecto completo a GitHub.
-* Revisar y mejorar el dashboard de Power BI.
-* Documentar la arquitectura completa del proyecto.
-* Realizar una implementación acotada de Microsoft Fabric para complementar la experiencia adquirida con Databricks.
-* Preparar los conocimientos fundamentales de Google Cloud y BigQuery para el cuestionario técnico.
-* Preparar la defensa técnica de DataHire Intelligence para la entrevista.
+* Publish the complete project to GitHub.
+* Review and improve the Power BI dashboard.
+* Document the complete project architecture.
+* Implement a focused Microsoft Fabric component to complement the experience gained with Databricks.
+* Prepare foundational Google Cloud and BigQuery knowledge for the technical assessment.
+* Prepare the technical presentation and defense of DataHire Intelligence for the interview.
+

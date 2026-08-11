@@ -1,17 +1,22 @@
-DataHire Intelligence 
-Consultoria basada en reclutamiento.
+# DataHire Intelligence
 
--- Problema
-El mercado laboral tecnológico genera diariamente miles de ofertas de empleo distribuidas entre múltiples plataformas. Esta información se encuentra fragmentada, dificultando que empresas, profesionales, universidades y centros de formación identifiquen tendencias de contratación, evolución salarial y demanda de habilidades de manera centralizada.
+**Recruitment Intelligence Consulting Project**
 
--- Objetivo
-Diseñar una plataforma de inteligencia de mercado laboral capaz de recopilar, transformar y analizar ofertas de empleo provenientes de APIs públicas para identificar tendencias de contratación, demanda de habilidades, evolución salarial y oportunidades del mercado tecnológico.
+## Problem
 
--- Usuarios
-Empresas de reclutamiento
-Profesionales en busqueda de empleo
-Estudiantes en busqueda de area de especializacion
-Universidades para encontrar areas de mejora en sus planes de formacion.
-Gobierno para detectar escasez de talento.
+The technology labor market generates thousands of job postings every day across multiple platforms. This information is fragmented, making it difficult for companies, professionals, universities, and training institutions to identify hiring trends, salary trends, and in-demand skills from a centralized perspective.
+
+## Objective
+
+Design a labor market intelligence platform capable of collecting, transforming, and analyzing job postings from public APIs in order to identify hiring trends, skill demand, salary trends, and opportunities within the technology market.
+
+## Target Users
+
+* **Recruitment companies:** Identify market trends and in-demand skills to improve talent acquisition strategies.
+* **Job seekers:** Understand which skills and technologies are currently in demand.
+* **Students:** Identify technology areas with greater demand to guide their specialization.
+* **Universities and training institutions:** Detect skills gaps and identify opportunities to improve their educational programs.
+* **Government institutions:** Identify potential talent shortages and emerging workforce needs.
+
 
 
